@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Treasure Vault</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-glow: rgba(212, 175, 55, 0.4);
+            --dark-wood: #1a0f00;
+            --parchment: #f4e4bc;
+            --ink: #3d2b1f;
+            --blood-red: #8b0000;
+        }
+
+        /* --- BASE STYLING --- */
+        body {
+            background: var(--dark-wood);
+            background-image: radial-gradient(circle at center, #3d2b1f 0%, #0a0600 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Cinzel', serif;
+            color: var(--ink);
+            overflow-x: hidden;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Ambient background texture */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/dark-leather.png');
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        .parchment-card {
+            background: var(--parchment);
+            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+            padding: 40px 30px;
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 
+                0 0 0 2px var(--ink), 
+                0 0 0 8px var(--gold),
+                0 0 40px rgba(0,0,0,0.6),
+                0 30px 60px rgba(0,0,0,0.9);
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid rgba(0,0,0,0.2);
+            box-sizing: border-box;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Decorative Scroll Corners */
+        .parchment-card::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: 20px solid transparent;
+            border-image: url('https://www.transparenttextures.com/patterns/vintage-speckles.png') 30 round;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            margin: 0 0 20px 0;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            padding-bottom: 10px;
+        }
+
+        p {
+            font-family: 'Special Elite', cursive;
+            color: var(--ink);
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            opacity: 0.8;
+        }
+
+        #poster-img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            max-height: 70vh;
+            object-fit: contain;
+            border: 12px solid white;
+            border-image: url('https://www.transparenttextures.com/patterns/wood-pattern.png') 30 round;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            margin: 0 auto;
+            display: block;
+            border-radius: 12px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 480px) {
+            .parchment-card { 
+                padding: 30px 20px; 
+                margin: 10px;
+                max-width: 95vw;
+            }
+            #poster-img {
+                max-height: 60vh;
+                border-width: 8px;
+            }
+            h2 {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            #poster-img {
+                max-height: 75vh;
+            }
+            .parchment-card {
+                max-width: 550px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="poster-screen" class="parchment-card">
+        <h2>Solve the riddle for next place</h2>
+        <img src="riddle2.jpeg" alt="Treasure Map" id="poster-img">
+    </div>
+</body>
+</html>
+
